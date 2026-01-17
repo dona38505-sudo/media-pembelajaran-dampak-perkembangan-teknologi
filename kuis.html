@@ -1,0 +1,1301 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aktivitas Pembelajaran - Dampak Teknologi</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #0a0a1a 0%, #1a1a2e 100%);
+            color: #e0e0ff;
+            min-height: 100vh;
+            padding-bottom: 50px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        /* Header */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 30px;
+            background: rgba(10, 10, 30, 0.9);
+            border-radius: 15px;
+            margin-bottom: 30px;
+            box-shadow: 0 8px 25px rgba(0, 20, 100, 0.3);
+            border: 1px solid rgba(77, 124, 254, 0.3);
+            flex-wrap: wrap;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .logo-icon {
+            font-size: 32px;
+            color: #4d7cfe;
+        }
+        
+        .logo-text h1 {
+            font-size: 24px;
+            color: #4d7cfe;
+        }
+        
+        .logo-text p {
+            font-size: 14px;
+            color: #a0b4ff;
+        }
+        
+        .nav-buttons {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .nav-btn {
+            padding: 10px 20px;
+            background: linear-gradient(45deg, #0d1b3e, #1a3b8b);
+            color: #e0e0ff;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .nav-btn:hover {
+            background: linear-gradient(45deg, #1a3b8b, #4d7cfe);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(77, 124, 254, 0.4);
+        }
+        
+        /* Tabs Navigation */
+        .tabs-container {
+            margin-bottom: 30px;
+            background: rgba(15, 20, 40, 0.8);
+            border-radius: 15px;
+            padding: 10px;
+            box-shadow: 0 5px 15px rgba(0, 20, 100, 0.2);
+        }
+        
+        .tabs {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .tab {
+            flex: 1;
+            padding: 18px;
+            text-align: center;
+            background: rgba(30, 35, 70, 0.5);
+            border: none;
+            color: #a0b4ff;
+            font-size: 18px;
+            font-weight: 600;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+        }
+        
+        .tab.active {
+            background: linear-gradient(45deg, #0d1b3e, #1a3b8b);
+            color: #e0e0ff;
+            box-shadow: 0 5px 15px rgba(77, 124, 254, 0.3);
+        }
+        
+        .tab:hover:not(.active) {
+            background: rgba(40, 45, 80, 0.7);
+        }
+        
+        .tab-icon {
+            font-size: 22px;
+        }
+        
+        /* Content Sections */
+        .content-section {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .content-section.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .section-title {
+            color: #4d7cfe;
+            font-size: 32px;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid rgba(77, 124, 254, 0.3);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .section-icon {
+            font-size: 36px;
+        }
+        
+        /* Quiz Section */
+        .quiz-instructions {
+            background: rgba(20, 25, 50, 0.7);
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 30px;
+            border-left: 4px solid #4d7cfe;
+            box-shadow: 0 5px 15px rgba(0, 20, 100, 0.2);
+        }
+        
+        .instructions-title {
+            color: #00b7ff;
+            font-size: 22px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .instructions-list {
+            margin-left: 25px;
+            font-size: 17px;
+        }
+        
+        .instructions-list li {
+            margin-bottom: 12px;
+            padding-left: 10px;
+            line-height: 1.5;
+        }
+        
+        /* Quiz Questions */
+        .quiz-questions {
+            display: grid;
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+        
+        .quiz-question {
+            background: rgba(20, 25, 50, 0.5);
+            border-radius: 18px;
+            padding: 30px;
+            transition: all 0.3s ease;
+            border: 2px solid rgba(77, 124, 254, 0.1);
+            box-shadow: 0 8px 20px rgba(0, 10, 50, 0.2);
+        }
+        
+        .quiz-question.correct {
+            background: rgba(46, 204, 113, 0.15);
+            border-color: rgba(46, 204, 113, 0.4);
+            box-shadow: 0 8px 20px rgba(46, 204, 113, 0.2);
+        }
+        
+        .quiz-question.incorrect {
+            background: rgba(231, 76, 60, 0.15);
+            border-color: rgba(231, 76, 60, 0.4);
+            box-shadow: 0 8px 20px rgba(231, 76, 60, 0.2);
+        }
+        
+        .question-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+        
+        .question-number {
+            background: linear-gradient(45deg, #4d7cfe, #00b7ff);
+            color: white;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 20px;
+            flex-shrink: 0;
+            margin-right: 20px;
+            box-shadow: 0 5px 15px rgba(77, 124, 254, 0.3);
+        }
+        
+        .question-text {
+            font-size: 20px;
+            line-height: 1.6;
+            flex-grow: 1;
+        }
+        
+        .answer-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .answer-btn {
+            padding: 20px;
+            border: 2px solid rgba(77, 124, 254, 0.3);
+            background: rgba(30, 35, 70, 0.5);
+            color: #e0e0ff;
+            border-radius: 15px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+        
+        .answer-btn:hover:not(.selected) {
+            background: rgba(40, 45, 80, 0.7);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(77, 124, 254, 0.2);
+        }
+        
+        .answer-btn.selected.correct {
+            background: rgba(46, 204, 113, 0.25);
+            border-color: #2ecc71;
+            color: #2ecc71;
+            transform: scale(1.02);
+        }
+        
+        .answer-btn.selected.incorrect {
+            background: rgba(231, 76, 60, 0.25);
+            border-color: #e74c3c;
+            color: #e74c3c;
+            transform: scale(1.02);
+        }
+        
+        .answer-icon {
+            font-size: 24px;
+        }
+        
+        .feedback {
+            margin-top: 20px;
+            padding: 20px;
+            border-radius: 12px;
+            font-weight: 600;
+            display: none;
+            align-items: center;
+            gap: 15px;
+            font-size: 17px;
+            animation: slideIn 0.3s ease;
+        }
+        
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .feedback.correct {
+            background: rgba(46, 204, 113, 0.15);
+            color: #2ecc71;
+            border-left: 5px solid #2ecc71;
+        }
+        
+        .feedback.incorrect {
+            background: rgba(231, 76, 60, 0.15);
+            color: #e74c3c;
+            border-left: 5px solid #e74c3c;
+        }
+        
+        .feedback-icon {
+            font-size: 24px;
+        }
+        
+        /* Results Section */
+        .results-container {
+            text-align: center;
+            padding: 40px;
+            background: rgba(20, 25, 50, 0.7);
+            border-radius: 20px;
+            margin-top: 40px;
+            display: none;
+            box-shadow: 0 10px 30px rgba(0, 20, 100, 0.3);
+            border: 2px solid rgba(77, 124, 254, 0.3);
+        }
+        
+        .score-display {
+            font-size: 72px;
+            font-weight: bold;
+            color: #4d7cfe;
+            margin-bottom: 15px;
+            text-shadow: 0 5px 15px rgba(77, 124, 254, 0.4);
+        }
+        
+        .score-text {
+            font-size: 24px;
+            color: #a0b4ff;
+            margin-bottom: 30px;
+        }
+        
+        .result-message {
+            font-size: 26px;
+            margin-bottom: 30px;
+            padding: 25px;
+            border-radius: 15px;
+            font-weight: 600;
+        }
+        
+        .excellent {
+            background: linear-gradient(45deg, rgba(46, 204, 113, 0.2), rgba(46, 204, 113, 0.1));
+            color: #2ecc71;
+            border: 2px solid rgba(46, 204, 113, 0.3);
+        }
+        
+        .good {
+            background: linear-gradient(45deg, rgba(52, 152, 219, 0.2), rgba(52, 152, 219, 0.1));
+            color: #3498db;
+            border: 2px solid rgba(52, 152, 219, 0.3);
+        }
+        
+        .average {
+            background: linear-gradient(45deg, rgba(241, 196, 15, 0.2), rgba(241, 196, 15, 0.1));
+            color: #f1c40f;
+            border: 2px solid rgba(241, 196, 15, 0.3);
+        }
+        
+        .poor {
+            background: linear-gradient(45deg, rgba(231, 76, 60, 0.2), rgba(231, 76, 60, 0.1));
+            color: #e74c3c;
+            border: 2px solid rgba(231, 76, 60, 0.3);
+        }
+        
+        .restart-btn {
+            padding: 18px 40px;
+            background: linear-gradient(45deg, #0d1b3e, #1a3b8b);
+            color: #e0e0ff;
+            border: none;
+            border-radius: 30px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            margin-top: 20px;
+        }
+        
+        .restart-btn:hover {
+            background: linear-gradient(45deg, #1a3b8b, #4d7cfe);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(77, 124, 254, 0.4);
+        }
+        
+        /* Assignment Section */
+        .assignment-instructions {
+            background: rgba(20, 25, 50, 0.7);
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 40px;
+            border-left: 4px solid #00b7ff;
+            box-shadow: 0 5px 15px rgba(0, 20, 100, 0.2);
+        }
+        
+        .assignment-text {
+            margin-bottom: 25px;
+            line-height: 1.6;
+            font-size: 18px;
+        }
+        
+        .assignment-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            background: rgba(30, 35, 70, 0.5);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(0, 10, 50, 0.2);
+            border: 1px solid rgba(77, 124, 254, 0.2);
+        }
+        
+        .assignment-table th {
+            background: linear-gradient(45deg, #0d1b3e, #1a3b8b);
+            padding: 20px;
+            text-align: left;
+            color: #e0e0ff;
+            font-size: 18px;
+        }
+        
+        .assignment-table td {
+            padding: 20px;
+            border-bottom: 1px solid rgba(77, 124, 254, 0.1);
+            vertical-align: top;
+        }
+        
+        .assignment-table tr:last-child td {
+            border-bottom: none;
+        }
+        
+        .table-input {
+            width: 100%;
+            padding: 15px;
+            background: rgba(40, 45, 80, 0.7);
+            border: 2px solid rgba(77, 124, 254, 0.3);
+            border-radius: 10px;
+            color: #e0e0ff;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+        
+        .table-input:focus {
+            outline: none;
+            border-color: #4d7cfe;
+            box-shadow: 0 0 0 3px rgba(77, 124, 254, 0.2);
+            background: rgba(50, 55, 90, 0.8);
+        }
+        
+        .table-input.valid {
+            border-color: #2ecc71;
+            background: rgba(46, 204, 113, 0.1);
+        }
+        
+        .table-input.invalid {
+            border-color: #e74c3c;
+            background: rgba(231, 76, 60, 0.1);
+        }
+        
+        .submit-btn {
+            padding: 18px 45px;
+            background: linear-gradient(45deg, #0d1b3e, #1a3b8b);
+            color: #e0e0ff;
+            border: none;
+            border-radius: 30px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            margin-top: 30px;
+        }
+        
+        .submit-btn:hover {
+            background: linear-gradient(45deg, #1a3b8b, #4d7cfe);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(77, 124, 254, 0.4);
+        }
+        
+        .submit-container {
+            text-align: center;
+            margin-top: 40px;
+        }
+        
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 30px 20px;
+            margin-top: 60px;
+            border-top: 1px solid rgba(77, 124, 254, 0.3);
+            color: #a0b4ff;
+            font-size: 16px;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header {
+                flex-direction: column;
+                gap: 20px;
+                text-align: center;
+            }
+            
+            .tabs {
+                flex-direction: column;
+            }
+            
+            .answer-options {
+                grid-template-columns: 1fr;
+            }
+            
+            .section-title {
+                font-size: 26px;
+            }
+            
+            .question-text {
+                font-size: 18px;
+            }
+            
+            .assignment-table {
+                display: block;
+                overflow-x: auto;
+            }
+            
+            .score-display {
+                font-size: 56px;
+            }
+            
+            .result-message {
+                font-size: 22px;
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-brain"></i>
+                </div>
+                <div class="logo-text">
+                    <h1>Aktivitas Pembelajaran</h1>
+                    <p>Dampak Perkembangan Teknologi</p>
+                </div>
+            </div>
+            <div class="nav-buttons">
+                <a href="index.html" class="nav-btn">
+                    <i class="fas fa-home"></i> Beranda
+                </a>
+                <a href="presentasi.html" class="nav-btn">
+                    <i class="fas fa-desktop"></i> Presentasi
+                </a>
+            </div>
+        </div>
+        
+        <!-- Tabs Navigation -->
+        <div class="tabs-container">
+            <div class="tabs">
+                <button class="tab active" data-tab="quiz">
+                    <i class="fas fa-question-circle tab-icon"></i>
+                    Kuis Interaktif
+                </button>
+                <button class="tab" data-tab="assignment">
+                    <i class="fas fa-file-alt tab-icon"></i>
+                    Tugas Individu
+                </button>
+            </div>
+        </div>
+        
+        <!-- Quiz Section -->
+        <div class="content-section active" id="quiz-section">
+            <h2 class="section-title">
+                <i class="fas fa-brain section-icon"></i>
+                Kuis: Dampak Positif vs Negatif
+            </h2>
+            
+            <div class="quiz-instructions">
+                <h3 class="instructions-title">
+                    <i class="fas fa-info-circle"></i> Petunjuk Kuis
+                </h3>
+                <ul class="instructions-list">
+                    <li>Baca setiap pernyataan dengan seksama</li>
+                    <li>Pilih <span style="color:#2ecc71; font-weight:bold;">POSITIF</span> jika termasuk dampak positif teknologi</li>
+                    <li>Pilih <span style="color:#e74c3c; font-weight:bold;">NEGATIF</span> jika termasuk dampak negatif teknologi</li>
+                    <li>Kuis terdiri dari 10 soal pilihan ganda</li>
+                    <li>Setiap jawaban benar mendapat <strong>10 poin</strong></li>
+                    <li>Lihat skor dan feedback setelah selesai</li>
+                </ul>
+            </div>
+            
+            <div class="quiz-questions">
+                <!-- Question 1 -->
+                <div class="quiz-question" id="question-1">
+                    <div class="question-header">
+                        <div class="question-number">1</div>
+                        <div class="question-text">Informasi dapat diakses kapan saja dan di mana saja melalui perangkat canggih seperti smartphone dan laptop.</div>
+                    </div>
+                    <div class="answer-options">
+                        <button class="answer-btn" data-answer="positive" data-question="1">
+                            <i class="fas fa-thumbs-up answer-icon"></i>
+                            DAMPAK POSITIF
+                        </button>
+                        <button class="answer-btn" data-answer="negative" data-question="1">
+                            <i class="fas fa-thumbs-down answer-icon"></i>
+                            DAMPAK NEGATIF
+                        </button>
+                    </div>
+                    <div class="feedback" id="feedback-1"></div>
+                </div>
+                
+                <!-- Question 2 -->
+                <div class="quiz-question" id="question-2">
+                    <div class="question-header">
+                        <div class="question-number">2</div>
+                        <div class="question-text">Meningkatnya kasus kejahatan siber seperti hacking, phishing, dan pencurian data pribadi melalui internet.</div>
+                    </div>
+                    <div class="answer-options">
+                        <button class="answer-btn" data-answer="positive" data-question="2">
+                            <i class="fas fa-thumbs-up answer-icon"></i>
+                            DAMPAK POSITIF
+                        </button>
+                        <button class="answer-btn" data-answer="negative" data-question="2">
+                            <i class="fas fa-thumbs-down answer-icon"></i>
+                            DAMPAK NEGATIF
+                        </button>
+                    </div>
+                    <div class="feedback" id="feedback-2"></div>
+                </div>
+                
+                <!-- Question 3 -->
+                <div class="quiz-question" id="question-3">
+                    <div class="question-header">
+                        <div class="question-number">3</div>
+                        <div class="question-text">Munculnya profesi baru seperti content creator, web developer, dan graphic designer yang tidak ada sebelumnya.</div>
+                    </div>
+                    <div class="answer-options">
+                        <button class="answer-btn" data-answer="positive" data-question="3">
+                            <i class="fas fa-thumbs-up answer-icon"></i>
+                            DAMPAK POSITIF
+                        </button>
+                        <button class="answer-btn" data-answer="negative" data-question="3">
+                            <i class="fas fa-thumbs-down answer-icon"></i>
+                            DAMPAK NEGATIF
+                        </button>
+                    </div>
+                    <div class="feedback" id="feedback-3"></div>
+                </div>
+                
+                <!-- Question 4 -->
+                <div class="quiz-question" id="question-4">
+                    <div class="question-header">
+                        <div class="question-number">4</div>
+                        <div class="question-text">Perusahaan harus mengeluarkan biaya besar untuk membeli alat baru dan melatih karyawan menggunakan teknologi terbaru.</div>
+                    </div>
+                    <div class="answer-options">
+                        <button class="answer-btn" data-answer="positive" data-question="4">
+                            <i class="fas fa-thumbs-up answer-icon"></i>
+                            DAMPAK POSITIF
+                        </button>
+                        <button class="answer-btn" data-answer="negative" data-question="4">
+                            <i class="fas fa-thumbs-down answer-icon"></i>
+                            DAMPAK NEGATIF
+                        </button>
+                    </div>
+                    <div class="feedback" id="feedback-4"></div>
+                </div>
+                
+                <!-- Question 5 -->
+                <div class="quiz-question" id="question-5">
+                    <div class="question-header">
+                        <div class="question-number">5</div>
+                        <div class="question-text">Otomatisasi berbasis komputer meningkatkan hasil produksi, baik untuk produk maupun jasa.</div>
+                    </div>
+                    <div class="answer-options">
+                        <button class="answer-btn" data-answer="positive" data-question="5">
+                            <i class="fas fa-thumbs-up answer-icon"></i>
+                            DAMPAK POSITIF
+                        </button>
+                        <button class="answer-btn" data-answer="negative" data-question="5">
+                            <i class="fas fa-thumbs-down answer-icon"></i>
+                            DAMPAK NEGATIF
+                        </button>
+                    </div>
+                    <div class="feedback" id="feedback-5"></div>
+                </div>
+                
+                <!-- Question 6 -->
+                <div class="quiz-question" id="question-6">
+                    <div class="question-header">
+                        <div class="question-number">6</div>
+                        <div class="question-text">Sampah elektronik seperti komputer rusak mengandung bahan berbahaya yang mencemari lingkungan.</div>
+                    </div>
+                    <div class="answer-options">
+                        <button class="answer-btn" data-answer="positive" data-question="6">
+                            <i class="fas fa-thumbs-up answer-icon"></i>
+                            DAMPAK POSITIF
+                        </button>
+                        <button class="answer-btn" data-answer="negative" data-question="6">
+                            <i class="fas fa-thumbs-down answer-icon"></i>
+                            DAMPAK NEGATIF
+                        </button>
+                    </div>
+                    <div class="feedback" id="feedback-6"></div>
+                </div>
+                
+                <!-- Question 7 -->
+                <div class="quiz-question" id="question-7">
+                    <div class="question-header">
+                        <div class="question-number">7</div>
+                        <div class="question-text">Era digital membuka peluang wirausaha dan industri kreatif, termasuk bagi siswa SMK.</div>
+                    </div>
+                    <div class="answer-options">
+                        <button class="answer-btn" data-answer="positive" data-question="7">
+                            <i class="fas fa-thumbs-up answer-icon"></i>
+                            DAMPAK POSITIF
+                        </button>
+                        <button class="answer-btn" data-answer="negative" data-question="7">
+                            <i class="fas fa-thumbs-down answer-icon"></i>
+                            DAMPAK NEGATIF
+                        </button>
+                    </div>
+                    <div class="feedback" id="feedback-7"></div>
+                </div>
+                
+                <!-- Question 8 -->
+                <div class="quiz-question" id="question-8">
+                    <div class="question-header">
+                        <div class="question-number">8</div>
+                        <div class="question-text">Promosi online lebih efektif menarik pelanggan dibanding cara konvensional seperti brosur atau spanduk.</div>
+                    </div>
+                    <div class="answer-options">
+                        <button class="answer-btn" data-answer="positive" data-question="8">
+                            <i class="fas fa-thumbs-up answer-icon"></i>
+                            DAMPAK POSITIF
+                        </button>
+                        <button class="answer-btn" data-answer="negative" data-question="8">
+                            <i class="fas fa-thumbs-down answer-icon"></i>
+                            DAMPAK NEGATIF
+                        </button>
+                    </div>
+                    <div class="feedback" id="feedback-8"></div>
+                </div>
+                
+                <!-- Question 9 -->
+                <div class="quiz-question" id="question-9">
+                    <div class="question-header">
+                        <div class="question-number">9</div>
+                        <div class="question-text">Komponen elektronik mengandung merkuri dan timbal yang berbahaya bagi kesehatan manusia dan lingkungan.</div>
+                    </div>
+                    <div class="answer-options">
+                        <button class="answer-btn" data-answer="positive" data-question="9">
+                            <i class="fas fa-thumbs-up answer-icon"></i>
+                            DAMPAK POSITIF
+                        </button>
+                        <button class="answer-btn" data-answer="negative" data-question="9">
+                            <i class="fas fa-thumbs-down answer-icon"></i>
+                            DAMPAK NEGATIF
+                        </button>
+                    </div>
+                    <div class="feedback" id="feedback-9"></div>
+                </div>
+                
+                <!-- Question 10 -->
+                <div class="quiz-question" id="question-10">
+                    <div class="question-header">
+                        <div class="question-number">10</div>
+                        <div class="question-text">Dengan teknologi, kita dapat dengan mudah mengecek kebenaran informasi dari berbagai sumber yang tersedia.</div>
+                    </div>
+                    <div class="answer-options">
+                        <button class="answer-btn" data-answer="positive" data-question="10">
+                            <i class="fas fa-thumbs-up answer-icon"></i>
+                            DAMPAK POSITIF
+                        </button>
+                        <button class="answer-btn" data-answer="negative" data-question="10">
+                            <i class="fas fa-thumbs-down answer-icon"></i>
+                            DAMPAK NEGATIF
+                        </button>
+                    </div>
+                    <div class="feedback" id="feedback-10"></div>
+                </div>
+            </div>
+            
+            <!-- Submit Quiz Button -->
+            <div class="submit-container">
+                <button class="submit-btn" id="submit-quiz">
+                    <i class="fas fa-paper-plane"></i> Lihat Hasil Kuis
+                </button>
+            </div>
+            
+            <!-- Results Container -->
+            <div class="results-container" id="quiz-results">
+                <div class="score-display" id="final-score">0/100</div>
+                <div class="score-text" id="score-text">Skor Anda</div>
+                <div class="result-message" id="result-message"></div>
+                <button class="restart-btn" id="restart-quiz">
+                    <i class="fas fa-redo"></i> Coba Kuis Lagi
+                </button>
+            </div>
+        </div>
+        
+        <!-- Assignment Section -->
+        <div class="content-section" id="assignment-section">
+            <h2 class="section-title">
+                <i class="fas fa-pencil-alt section-icon"></i>
+                Tugas Individu: Analisis Dampak
+            </h2>
+            
+            <div class="assignment-instructions">
+                <h3 class="instructions-title">
+                    <i class="fas fa-tasks"></i> Instruksi Tugas
+                </h3>
+                <div class="assignment-text">
+                    <p>Berdasarkan materi yang telah dipelajari tentang Dampak Perkembangan Teknologi, identifikasilah contoh-contoh konkret dari dampak positif dan negatif teknologi.</p>
+                    <p><strong>Tugas:</strong> Isilah tabel di bawah ini dengan 5 contoh dampak positif dan 5 contoh dampak negatif perkembangan teknologi. Berikan penjelasan singkat untuk setiap contoh.</p>
+                    <p><span style="color:#00b7ff;"><i class="fas fa-lightbulb"></i> Tips:</span> Gunakan contoh dari kehidupan sehari-hari atau yang telah dibahas dalam presentasi.</p>
+                </div>
+            </div>
+            
+            <table class="assignment-table">
+                <thead>
+                    <tr>
+                        <th width="8%">No</th>
+                        <th width="20%">Jenis Dampak</th>
+                        <th width="36%">Contoh Konkret</th>
+                        <th width="36%">Penjelasan Singkat</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Dampak Positif -->
+                    <tr>
+                        <td style="font-weight:bold; font-size:18px;">1</td>
+                        <td style="color:#2ecc71; font-weight:bold; font-size:16px;">
+                            <i class="fas fa-plus-circle"></i> Dampak Positif
+                        </td>
+                        <td>
+                            <input type="text" class="table-input" placeholder="Contoh: Akses informasi mudah" id="positive1">
+                        </td>
+                        <td>
+                            <input type="text" class="table-input" placeholder="Penjelasan: Bisa mencari informasi kapan saja" id="explain1">
+                        </td>
+                    </tr>
+                    <tr>
+                        <td style="font-weight:bold; font-size:18px;">2</td>
+                        <td style="color:#2ecc71; font-weight:bold; font-size:16px;">
+                            <i class="fas fa-plus-circle"></i> Dampak Positif
+                        </td>
+                        <td>
+                            <input type="text" class="table-input" placeholder="Masukkan contoh lain" id="positive2">
+                        </td>
+                        <td>
+                            <input type="text" class="table-input" placeholder="Jelaskan contoh tersebut" id="explain2">
+                        </td>
+                    </tr>
+                    <tr>
+                        <td style="font-weight:bold; font-size:18px;">3</td>
+                        <td style="color:#2ecc71; font-weight:bold; font-size:16px;">
+                            <i class="fas fa-plus-circle"></i> Dampak Positif
+                        </td>
+                        <td>
+                            <input type="text" class="table-input" placeholder="Masukkan contoh lain" id="positive3">
+                        </td>
+                        <td>
+                            <input type="text" class="table-input" placeholder="Jelaskan contoh tersebut" id="explain3">
+                        </td>
+                    </tr>
+                    <tr>
+                        <td style="font-weight:bold; font-size:18px;">4</td>
+                        <td style="color:#2ecc71; font-weight:bold; font-size:16px;">
+                            <i class="fas fa-plus-circle"></i> Dampak Positif
+                        </td>
+                        <td>
+                            <input type="text" class="table-input" placeholder="Masukkan contoh lain" id="positive4">
+                        </td>
+                        <td>
+                            <input type="text" class="table-input" placeholder="Jelaskan contoh tersebut" id="explain4">
+                        </td>
+                    </tr>
+                    <tr>
+                        <td style="font-weight:bold; font-size:18px;">5</td>
+                        <td style="color:#2ecc71; font-weight:bold; font-size:16px;">
+                            <i class="fas fa-plus-circle"></i> Dampak Positif
+                        </td>
+                        <td>
+                            <input type="text" class="table-input" placeholder="Masukkan contoh lain" id="positive5">
+                        </td>
+                        <td>
+                            <input type="text" class="table-input" placeholder="Jelaskan contoh tersebut" id="explain5">
+                        </td>
+                    </tr>
+                    
+                    <!-- Dampak Negatif -->
+                    <tr>
+                        <td style="font-weight:bold; font-size:18px;">6</td>
+                        <td style="color:#e74c3c; font-weight:bold; font-size:16px;">
+                            <i class="fas fa-minus-circle"></i> Dampak Negatif
+                        </td>
+                        <td>
+                            <input type="text" class="table-input" placeholder="Contoh: Kejahatan siber" id="negative1">
+                        </td>
+                        <td>
+                            <input type="text" class="table-input" placeholder="Penjelasan: Hacking, phishing, dll" id="explain6">
+                        </td>
+                    </tr>
+                    <tr>
+                        <td style="font-weight:bold; font-size:18px;">7</td>
+                        <td style="color:#e74c3c; font-weight:bold; font-size:16px;">
+                            <i class="fas fa-minus-circle"></i> Dampak Negatif
+                        </td>
+                        <td>
+                            <input type="text" class="table-input" placeholder="Masukkan contoh lain" id="negative2">
+                        </td>
+                        <td>
+                            <input type="text" class="table-input" placeholder="Jelaskan contoh tersebut" id="explain7">
+                        </td>
+                    </tr>
+                    <tr>
+                        <td style="font-weight:bold; font-size:18px;">8</td>
+                        <td style="color:#e74c3c; font-weight:bold; font-size:16px;">
+                            <i class="fas fa-minus-circle"></i> Dampak Negatif
+                        </td>
+                        <td>
+                            <input type="text" class="table-input" placeholder="Masukkan contoh lain" id="negative3">
+                        </td>
+                        <td>
+                            <input type="text" class="table-input" placeholder="Jelaskan contoh tersebut" id="explain8">
+                        </td>
+                    </tr>
+                    <tr>
+                        <td style="font-weight:bold; font-size:18px;">9</td>
+                        <td style="color:#e74c3c; font-weight:bold; font-size:16px;">
+                            <i class="fas fa-minus-circle"></i> Dampak Negatif
+                        </td>
+                        <td>
+                            <input type="text" class="table-input" placeholder="Masukkan contoh lain" id="negative4">
+                        </td>
+                        <td>
+                            <input type="text" class="table-input" placeholder="Jelaskan contoh tersebut" id="explain9">
+                        </td>
+                    </tr>
+                    <tr>
+                        <td style="font-weight:bold; font-size:18px;">10</td>
+                        <td style="color:#e74c3c; font-weight:bold; font-size:16px;">
+                            <i class="fas fa-minus-circle"></i> Dampak Negatif
+                        </td>
+                        <td>
+                            <input type="text" class="table-input" placeholder="Masukkan contoh lain" id="negative5">
+                        </td>
+                        <td>
+                            <input type="text" class="table-input" placeholder="Jelaskan contoh tersebut" id="explain10">
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <div class="submit-container">
+                <button class="submit-btn" id="submit-assignment">
+                    <i class="fas fa-check-circle"></i> Kirim Tugas
+                </button>
+            </div>
+        </div>
+        
+        <!-- Footer -->
+        <div class="footer">
+            <p>Aktivitas Pembelajaran - Dampak Perkembangan Teknologi</p>
+            <p>© 2023 Teknologi Informasi - SMK</p>
+        </div>
+    </div>
+
+    <script>
+        // Quiz Data - Correct Answers
+        const correctAnswers = {
+            1: "positive",
+            2: "negative",
+            3: "positive",
+            4: "negative",
+            5: "positive",
+            6: "negative",
+            7: "positive",
+            8: "positive",
+            9: "negative",
+            10: "positive"
+        };
+        
+        // Quiz Explanations
+        const explanations = {
+            1: "✅ Benar! Kemudahan akses informasi adalah dampak POSITIF dari perkembangan teknologi.",
+            2: "✅ Benar! Kejahatan siber adalah dampak NEGATIF yang perlu diwaspadai di era digital.",
+            3: "✅ Benar! Munculnya profesi baru membuka peluang kerja (dampak POSITIF).",
+            4: "✅ Benar! Biaya investasi besar adalah dampak NEGATIF bagi perusahaan.",
+            5: "✅ Benar! Otomatisasi meningkatkan efisiensi produksi (dampak POSITIF).",
+            6: "✅ Benar! Sampah elektronik mencemari lingkungan (dampak NEGATIF).",
+            7: "✅ Benar! Peluang wirausaha adalah dampak POSITIF teknologi.",
+            8: "✅ Benar! Promosi online lebih efektif (dampak POSITIF).",
+            9: "✅ Benar! Bahan berbahaya dalam elektronik adalah dampak NEGATIF lingkungan.",
+            10: "✅ Benar! Validasi informasi mudah adalah dampak POSITIF teknologi."
+        };
+        
+        const incorrectExplanations = {
+            1: "❌ Salah! Kemudahan akses informasi adalah dampak POSITIF perkembangan teknologi.",
+            2: "❌ Salah! Kejahatan siber adalah dampak NEGATIF yang perlu diwaspadai.",
+            3: "❌ Salah! Munculnya profesi baru adalah dampak POSITIF teknologi.",
+            4: "❌ Salah! Biaya investasi besar adalah dampak NEGATIF bagi perusahaan.",
+            5: "❌ Salah! Otomatisasi meningkatkan efisiensi produksi (dampak POSITIF).",
+            6: "❌ Salah! Sampah elektronik mencemari lingkungan (dampak NEGATIF).",
+            7: "❌ Salah! Peluang wirausaha adalah dampak POSITIF teknologi.",
+            8: "❌ Salah! Promosi online lebih efektif (dampak POSITIF).",
+            9: "❌ Salah! Bahan berbahaya dalam elektronik adalah dampak NEGATIF.",
+            10: "❌ Salah! Validasi informasi mudah adalah dampak POSITIF."
+        };
+        
+        // Tab Switching
+        const tabs = document.querySelectorAll('.tab');
+        const sections = document.querySelectorAll('.content-section');
+        
+        tabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                const tabId = tab.getAttribute('data-tab');
+                
+                // Update active tab
+                tabs.forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+                
+                // Show corresponding section
+                sections.forEach(section => {
+                    section.classList.remove('active');
+                    if (section.id === `${tabId}-section`) {
+                        section.classList.add('active');
+                    }
+                });
+                
+                // Scroll to top of section
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+        });
+        
+        // Quiz Variables
+        let userAnswers = {};
+        let score = 0;
+        let totalAnswered = 0;
+        
+        // Answer Button Click Events
+        document.querySelectorAll('.answer-btn').forEach(button => {
+            button.addEventListener('click', function() {
+                const questionNum = parseInt(this.getAttribute('data-question'));
+                const userAnswer = this.getAttribute('data-answer');
+                const correctAnswer = correctAnswers[questionNum];
+                const questionElement = document.getElementById(`question-${questionNum}`);
+                const feedbackElement = document.getElementById(`feedback-${questionNum}`);
+                
+                // Remove previous selections for this question
+                const allButtons = questionElement.querySelectorAll('.answer-btn');
+                allButtons.forEach(btn => {
+                    btn.classList.remove('selected', 'correct', 'incorrect');
+                });
+                
+                // Mark user's selected answer
+                this.classList.add('selected');
+                this.classList.add(userAnswer === correctAnswer ? 'correct' : 'incorrect');
+                
+                // Mark the other button if needed
+                const otherButton = Array.from(allButtons).find(btn => btn !== this);
+                if (otherButton) {
+                    otherButton.classList.add('selected');
+                    otherButton.classList.add('incorrect');
+                }
+                
+                // Store user's answer
+                userAnswers[questionNum] = userAnswer;
+                
+                // Show feedback
+                feedbackElement.innerHTML = `
+                    <i class="fas fa-${userAnswer === correctAnswer ? 'check-circle' : 'times-circle'} feedback-icon"></i>
+                    <span>${userAnswer === correctAnswer ? explanations[questionNum] : incorrectExplanations[questionNum]}</span>
+                `;
+                feedbackElement.className = `feedback ${userAnswer === correctAnswer ? 'correct' : 'incorrect'}`;
+                feedbackElement.style.display = 'flex';
+                
+                // Update question styling
+                questionElement.classList.remove('correct', 'incorrect');
+                questionElement.classList.add(userAnswer === correctAnswer ? 'correct' : 'incorrect');
+                
+                // Update answered count
+                totalAnswered = Object.keys(userAnswers).length;
+                
+                // Animate the question
+                questionElement.style.transform = 'scale(1.02)';
+                setTimeout(() => {
+                    questionElement.style.transform = 'scale(1)';
+                }, 300);
+            });
+        });
+        
+        // Submit Quiz
+        document.getElementById('submit-quiz').addEventListener('click', function() {
+            // Check if all questions are answered
+            if (Object.keys(userAnswers).length < 10) {
+                alert('⚠️ Harap jawab semua soal sebelum melihat hasil!');
+                return;
+            }
+            
+            // Calculate score
+            score = 0;
+            for (let i = 1; i <= 10; i++) {
+                if (userAnswers[i] === correctAnswers[i]) {
+                    score += 10;
+                }
+            }
+            
+            // Display results
+            document.getElementById('final-score').textContent = `${score}/100`;
+            document.getElementById('score-text').textContent = `Skor Anda: ${score} poin`;
+            
+            // Display result message with emoji
+            const resultMessage = document.getElementById('result-message');
+            if (score >= 90) {
+                resultMessage.innerHTML = "🎉 <strong>LUAR BIASA!</strong> Anda sangat memahami dampak perkembangan teknologi!";
+                resultMessage.className = "result-message excellent";
+            } else if (score >= 70) {
+                resultMessage.innerHTML = "👍 <strong>BAGUS!</strong> Pemahaman Anda tentang dampak teknologi cukup baik.";
+                resultMessage.className = "result-message good";
+            } else if (score >= 50) {
+                resultMessage.innerHTML = "📚 <strong>CUKUP.</strong> Perlu belajar lebih tentang dampak positif dan negatif teknologi.";
+                resultMessage.className = "result-message average";
+            } else {
+                resultMessage.innerHTML = "📖 <strong>PERLU BELAJAR LAGI.</strong> Pelajari kembali materi dampak perkembangan teknologi.";
+                resultMessage.className = "result-message poor";
+            }
+            
+            // Show results container with animation
+            const resultsContainer = document.getElementById('quiz-results');
+            resultsContainer.style.display = 'block';
+            resultsContainer.style.animation = 'fadeIn 0.8s ease';
+            
+            // Scroll to results
+            resultsContainer.scrollIntoView({ behavior: 'smooth' });
+            
+            // Animate score display
+            animateScore(score);
+        });
+        
+        // Animate score counting
+        function animateScore(finalScore) {
+            const scoreElement = document.getElementById('final-score');
+            let currentScore = 0;
+            const increment = Math.ceil(finalScore / 20);
+            const interval = setInterval(() => {
+                currentScore += increment;
+                if (currentScore >= finalScore) {
+                    currentScore = finalScore;
+                    clearInterval(interval);
+                }
+                scoreElement.textContent = `${currentScore}/100`;
+            }, 50);
+        }
+        
+        // Restart Quiz
+        document.getElementById('restart-quiz').addEventListener('click', function() {
+            // Reset variables
+            userAnswers = {};
+            score = 0;
+            totalAnswered = 0;
+            
+            // Reset all questions
+            for (let i = 1; i <= 10; i++) {
+                const questionElement = document.getElementById(`question-${i}`);
+                const feedbackElement = document.getElementById(`feedback-${i}`);
+                
+                // Reset question styling
+                questionElement.classList.remove('correct', 'incorrect');
+                questionElement.style.transform = 'scale(1)';
+                
+                // Reset buttons
+                const buttons = questionElement.querySelectorAll('.answer-btn');
+                buttons.forEach(btn => {
+                    btn.classList.remove('selected', 'correct', 'incorrect');
+                });
+                
+                // Hide feedback
+                feedbackElement.style.display = 'none';
+            }
+            
+            // Hide results
+            document.getElementById('quiz-results').style.display = 'none';
+            
+            // Scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            
+            // Show confirmation
+            alert('🔄 Kuis telah direset! Silakan jawab semua soal lagi.');
+        });
+        
+        // Submit Assignment
+        document.getElementById('submit-assignment').addEventListener('click', function() {
+            // Check if all fields are filled
+            const inputs = document.querySelectorAll('.table-input');
+            let allFilled = true;
+            let filledCount = 0;
+            
+            inputs.forEach(input => {
+                if (input.value.trim()) {
+                    filledCount++;
+                    input.classList.remove('invalid');
+                    input.classList.add('valid');
+                } else {
+                    allFilled = false;
+                    input.classList.remove('valid');
+                    input.classList.add('invalid');
+                }
+            });
+            
+            if (allFilled) {
+                // Success animation
+                this.innerHTML = '<i class="fas fa-check"></i> Tugas Terkirim!';
+                this.style.background = 'linear-gradient(45deg, #2ecc71, #27ae60)';
+                
+                // Show success message
+                setTimeout(() => {
+                    alert(`✅ Tugas berhasil dikirim!\n\nAnda telah mengisi ${filledCount} dari 20 kolom dengan baik.\n\nGuru akan menilai hasil pekerjaan Anda.`);
+                    
+                    // Reset button
+                    this.innerHTML = '<i class="fas fa-check-circle"></i> Kirim Tugas';
+                    this.style.background = 'linear-gradient(45deg, #0d1b3e, #1a3b8b)';
+                }, 500);
+                
+            } else {
+                alert(`⚠️ Harap isi semua kolom sebelum mengirim tugas!\n\nTelah terisi: ${filledCount} dari 20 kolom`);
+                
+                // Scroll to first empty input
+                const firstEmpty = document.querySelector('.table-input.invalid');
+                if (firstEmpty) {
+                    firstEmpty.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    firstEmpty.focus();
+                }
+            }
+        });
+        
+        // Input validation for assignment
+        document.querySelectorAll('.table-input').forEach(input => {
+            input.addEventListener('input', function() {
+                if (this.value.trim()) {
+                    this.classList.remove('invalid');
+                    this.classList.add('valid');
+                } else {
+                    this.classList.remove('valid');
+                    this.classList.add('invalid');
+                }
+            });
+            
+            input.addEventListener('focus', function() {
+                this.style.boxShadow = '0 0 0 3px rgba(77, 124, 254, 0.3)';
+            });
+            
+            input.addEventListener('blur', function() {
+                this.style.boxShadow = 'none';
+            });
+        });
+        
+        // Pre-fill some examples for guidance
+        window.addEventListener('load', function() {
+            // Pre-fill first positive example
+            document.getElementById('positive1').value = 'Akses informasi mudah';
+            document.getElementById('explain1').value = 'Bisa mencari informasi kapan saja dan di mana saja melalui internet';
+            document.getElementById('positive1').classList.add('valid');
+            document.getElementById('explain1').classList.add('valid');
+            
+            // Pre-fill first negative example
+            document.getElementById('negative1').value = 'Kejahatan siber meningkat';
+            document.getElementById('explain6').value = 'Hacking, phishing, dan pencurian data melalui internet';
+            document.getElementById('negative1').classList.add('valid');
+            document.getElementById('explain6').classList.add('valid');
+        });
+    </script>
+</body>
+</html>

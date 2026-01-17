@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dampak Perkembangan Teknologi</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0a192f 0%, #1a365d 100%);
+            color: #f1f1f1;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .presentation-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Header Navigation */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #2d7d9a;
+            animation: slideDown 0.8s ease-out;
+        }
+
+        .header-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #4fc3f7;
+            text-shadow: 0 0 10px rgba(79, 195, 247, 0.5);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 25px;
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: #bbdefb;
+            font-weight: 600;
+            padding: 8px 15px;
+            border-radius: 30px;
+            transition: all 0.3s ease;
+            background: rgba(30, 60, 114, 0.7);
+        }
+
+        .nav-link:hover {
+            background: #2d7d9a;
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(45, 125, 154, 0.4);
+        }
+
+        /* Slides */
+        .slides-container {
+            position: relative;
+            height: 70vh;
+            overflow: hidden;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            background: rgba(15, 35, 70, 0.8);
+            backdrop-filter: blur(5px);
+        }
+
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.8s ease-in-out, transform 0.8s ease;
+            transform: translateX(100%);
+        }
+
+        .slide.active {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .slide.previous {
+            transform: translateX(-100%);
+        }
+
+        .slide-number {
+            position: absolute;
+            top: 20px;
+            right: 25px;
+            background: #0a192f;
+            color: #4fc3f7;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.2rem;
+            border: 2px solid #2d7d9a;
+        }
+
+        .slide-title {
+            font-size: 2.8rem;
+            color: #4fc3f7;
+            margin-bottom: 25px;
+            text-shadow: 0 0 15px rgba(79, 195, 247, 0.7);
+            border-left: 5px solid #2d7d9a;
+            padding-left: 20px;
+            animation: glow 2s infinite alternate;
+        }
+
+        .slide-content {
+            font-size: 1.4rem;
+            line-height: 1.7;
+            max-width: 90%;
+            color: #e3f2fd;
+        }
+
+        .content-list {
+            margin-left: 30px;
+            margin-top: 15px;
+        }
+
+        .content-list li {
+            margin-bottom: 12px;
+            display: flex;
+            align-items: flex-start;
+        }
+
+        .content-list li i {
+            color: #4fc3f7;
+            margin-right: 10px;
+            margin-top: 5px;
+        }
+
+        /* Slide-specific styling */
+        #slide1 .slide-content {
+            font-size: 1.6rem;
+            text-align: center;
+            max-width: 80%;
+            margin: 0 auto;
+        }
+
+        #slide5 .slide-content {
+            background: rgba(10, 25, 47, 0.7);
+            padding: 25px;
+            border-radius: 15px;
+            border-left: 5px solid #4fc3f7;
+        }
+
+        /* Navigation Buttons */
+        .slide-nav {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+        }
+
+        .nav-btn {
+            background: linear-gradient(to right, #1a365d, #2d7d9a);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .nav-btn:hover {
+            background: linear-gradient(to right, #2d7d9a, #4fc3f7);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(45, 125, 154, 0.4);
+        }
+
+        .nav-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* Animations */
+        @keyframes slideDown {
+            from { transform: translateY(-50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        @keyframes glow {
+            from { text-shadow: 0 0 10px rgba(79, 195, 247, 0.7); }
+            to { text-shadow: 0 0 20px rgba(79, 195, 247, 1), 0 0 30px rgba(79, 195, 247, 0.7); }
+        }
+
+        .float-animation {
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            padding: 15px;
+            color: #90caf9;
+            font-size: 0.9rem;
+            border-top: 1px solid #2d7d9a;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .slide-title {
+                font-size: 2rem;
+            }
+            
+            .slide-content {
+                font-size: 1.2rem;
+            }
+            
+            .nav-btn {
+                padding: 10px 20px;
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="presentation-container">
+        <!-- Header Navigation -->
+        <div class="header">
+            <div class="header-title">
+                <i class="fas fa-laptop-code"></i> Dampak Perkembangan Teknologi
+            </div>
+            <div class="nav-links">
+                <a href="index.html" class="nav-link">
+                    <i class="fas fa-home"></i> Kembali ke Beranda
+                </a>
+                <a href="aktivitas.html" class="nav-link">
+                    <i class="fas fa-tasks"></i> Aktivitas
+                </a>
+            </div>
+        </div>
+
+        <!-- Slides Container -->
+        <div class="slides-container">
+            <!-- Slide 1: Judul -->
+            <div class="slide active" id="slide1">
+                <div class="slide-number">1</div>
+                <h1 class="slide-title float-animation">DAMPAK PERKEMBANGAN TEKNOLOGI</h1>
+                <div class="slide-content">
+                    <p>dampak positif dan negatif dari perkembangan teknologi dalam berbagai aspek kehidupan, khususnya dalam konteks pendidikan dan industri.</p>
+                    <p style="margin-top: 20px; font-size: 1.3rem; color: #bbdefb;">
+                        <i class="fas fa-user-graduate"></i> Materi Informatika | SMK
+                    </p>
+                </div>
+            </div>
+
+            <!-- Slide 2: Dampak Positif 1 -->
+            <div class="slide" id="slide2">
+                <div class="slide-number">2</div>
+                <h2 class="slide-title">Dampak Positif: Akses Informasi</h2>
+                <div class="slide-content">
+                    <p>Perkembangan teknologi memudahkan akses informasi kapan saja dan di mana saja melalui perangkat canggih.</p>
+                    <ul class="content-list">
+                        <li><i class="fas fa-check-circle"></i> Informasi dapat diakses dengan cepat dan mudah</li>
+                        <li><i class="fas fa-check-circle"></i> Validasi kebenaran informasi menjadi lebih mudah</li>
+                        <li><i class="fas fa-check-circle"></i> Pembelajaran menjadi lebih interaktif dan menarik</li>
+                        <li><i class="fas fa-check-circle"></i> Alat praktik di sekolah berkembang dari manual ke komputerisasi</li>
+                    </ul>
+                    <p style="margin-top: 20px;">Contoh: Penggunaan CNC (Computer Numerical Control) menggantikan mesin manual di teknik permesinan.</p>
+                </div>
+            </div>
+
+            <!-- Slide 3: Dampak Positif 2 -->
+            <div class="slide" id="slide3">
+                <div class="slide-number">3</div>
+                <h2 class="slide-title">Dampak Positif: Efektivitas & Peluang Kerja</h2>
+                <div class="slide-content">
+                    <p>Teknologi meningkatkan efektivitas produksi dan membuka peluang kerja baru.</p>
+                    <ul class="content-list">
+                        <li><i class="fas fa-chart-line"></i> Otomatisasi berbasis komputer meningkatkan hasil produksi</li>
+                        <li><i class="fas fa-bullhorn"></i> Promosi online lebih efektif menarik pelanggan</li>
+                        <li><i class="fas fa-briefcase"></i> Muncul profesi baru: content creator, web developer, graphic designer</li>
+                        <li><i class="fas fa-lightbulb"></i> Era digital membuka peluang wirausaha dan industri kreatif</li>
+                    </ul>
+                    <p style="margin-top: 20px;">Bagi siswa SMK, ini berarti lebih banyak peluang karir di bidang teknologi dan kreatif.</p>
+                </div>
+            </div>
+
+            <!-- Slide 4: Dampak Negatif -->
+            <div class="slide" id="slide4">
+                <div class="slide-number">4</div>
+                <h2 class="slide-title">Dampak Negatif</h2>
+                <div class="slide-content">
+                    <p>Selain manfaat, perkembangan teknologi juga membawa dampak negatif yang perlu diwaspadai.</p>
+                    <ul class="content-list">
+                        <li><i class="fas fa-shield-alt"></i> <strong>Kejahatan Siber:</strong> hacking, phishing, malware, cyber bullying</li>
+                        <li><i class="fas fa-money-bill-wave"></i> <strong>Biaya Tinggi:</strong> investasi alat, pelatihan karyawan, infrastruktur</li>
+                        <li><i class="fas fa-trash-alt"></i> <strong>Sampah Elektronik:</strong> mengandung bahan berbahaya yang mencemari lingkungan</li>
+                        <li><i class="fas fa-user-shield"></i> <strong>Keamanan Data:</strong> risiko pembobolan rekening melalui internet banking</li>
+                    </ul>
+                    <p style="margin-top: 20px;">Perlu kewaspadaan ekstra dalam transaksi online dan pengelolaan data pribadi.</p>
+                </div>
+            </div>
+
+            <!-- Slide 5: Kesimpulan -->
+            <div class="slide" id="slide5">
+                <div class="slide-number">5</div>
+                <h2 class="slide-title">Kesimpulan</h2>
+                <div class="slide-content">
+                    <p>Perkembangan teknologi memiliki dua sisi yang perlu dipahami:</p>
+                    <ul class="content-list">
+                        <li><i class="fas fa-thumbs-up"></i> <strong>Sisi Positif:</strong> Kemudahan akses informasi, efektivitas produksi, dan peluang kerja baru</li>
+                        <li><i class="fas fa-thumbs-down"></i> <strong>Sisi Negatif:</strong> Kejahatan siber, biaya tinggi, sampah elektronik, dan risiko keamanan data</li>
+                    </ul>
+                    <p style="margin-top: 20px;">Sebagai pelajar, kita perlu memanfaatkan teknologi secara bijak, meningkatkan keterampilan digital, dan selalu waspada terhadap dampak negatifnya.</p>
+                    <p style="margin-top: 15px; font-style: italic; color: #bbdefb;">
+                        "Teknologi adalah alat, bagaimana kita menggunakannya yang menentukan hasilnya."
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Navigation Buttons -->
+        <div class="slide-nav">
+            <button class="nav-btn" id="prevBtn">
+                <i class="fas fa-arrow-left"></i> Sebelumnya
+            </button>
+            <div style="color: #bbdefb; font-weight: 600; display: flex; align-items: center;">
+                Slide <span id="currentSlide">1</span>/5
+            </div>
+            <button class="nav-btn" id="nextBtn">
+                Selanjutnya <i class="fas fa-arrow-right"></i>
+            </button>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <p>Presentasi Dampak Perkembangan Teknologi | Materi Informatika SMK | &copy; 2023</p>
+            <p style="margin-top: 5px; font-size: 0.8rem;">
+                <i class="fas fa-palette"></i> Tema: Informatika (Hitam & Biru) | 
+                <i class="fas fa-magic"></i> Animasi Modern
+            </p>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const slides = document.querySelectorAll('.slide');
+            const prevBtn = document.getElementById('prevBtn');
+            const nextBtn = document.getElementById('nextBtn');
+            const currentSlideSpan = document.getElementById('currentSlide');
+            let currentSlideIndex = 0;
+            
+            // Fungsi untuk memperbarui slide
+            function updateSlide() {
+                // Sembunyikan semua slide
+                slides.forEach(slide => {
+                    slide.classList.remove('active', 'previous');
+                });
+                
+                // Tampilkan slide aktif
+                slides[currentSlideIndex].classList.add('active');
+                
+                // Update nomor slide
+                currentSlideSpan.textContent = currentSlideIndex + 1;
+                
+                // Atur status tombol
+                prevBtn.disabled = currentSlideIndex === 0;
+                nextBtn.disabled = currentSlideIndex === slides.length - 1;
+            }
+            
+            // Event listener untuk tombol sebelumnya
+            prevBtn.addEventListener('click', function() {
+                if (currentSlideIndex > 0) {
+                    // Tandai slide saat ini sebagai "previous" untuk animasi
+                    slides[currentSlideIndex].classList.add('previous');
+                    
+                    currentSlideIndex--;
+                    updateSlide();
+                }
+            });
+            
+            // Event listener untuk tombol selanjutnya
+            nextBtn.addEventListener('click', function() {
+                if (currentSlideIndex < slides.length - 1) {
+                    // Tandai slide saat ini sebagai "previous" untuk animasi
+                    slides[currentSlideIndex].classList.add('previous');
+                    
+                    currentSlideIndex++;
+                    updateSlide();
+                }
+            });
+            
+            // Event listener untuk keyboard
+            document.addEventListener('keydown', function(event) {
+                if (event.key === 'ArrowLeft' && currentSlideIndex > 0) {
+                    prevBtn.click();
+                } else if (event.key === 'ArrowRight' && currentSlideIndex < slides.length - 1) {
+                    nextBtn.click();
+                }
+            });
+            
+            // Inisialisasi slide pertama
+            updateSlide();
+            
+            // Tambahkan animasi tambahan untuk elemen tertentu
+            const titles = document.querySelectorAll('.slide-title');
+            titles.forEach(title => {
+                title.addEventListener('mouseenter', function() {
+                    this.style.transform = 'scale(1.05)';
+                });
+                
+                title.addEventListener('mouseleave', function() {
+                    this.style.transform = 'scale(1)';
+                });
+            });
+        });
+    </script>
+</body>
+</html>
